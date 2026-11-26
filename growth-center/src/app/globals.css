@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Card primitive */
+.card { @apply rounded-xl border border-zinc-200 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]; }
+.card-title { @apply text-sm font-semibold text-zinc-900; }
+.card-sub { @apply text-xs text-zinc-500; }
+.btn { @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium; }
+.btn-primary { @apply bg-[#257de0] text-white hover:bg-[#1b64be] disabled:opacity-50; }
+.btn-ghost { @apply bg-white text-zinc-800 ring-1 ring-zinc-300 hover:bg-zinc-50 disabled:opacity-50; }
+.input { @apply rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm focus:border-[#257de0] focus:outline-none; }
+.th { @apply whitespace-nowrap px-2 py-2 text-left text-[11px] font-medium uppercase tracking-wide text-zinc-500; }
+.td { @apply whitespace-nowrap px-2 py-2 text-sm; }
+
+/* Markdown inside chat */
+.prose-chat { @apply text-sm leading-relaxed text-zinc-800; }
+.prose-chat p { @apply my-1.5; }
+.prose-chat ul { @apply my-1.5 list-disc pl-5; }
+.prose-chat ol { @apply my-1.5 list-decimal pl-5; }
+.prose-chat li { @apply my-0.5; }
+.prose-chat strong { @apply font-semibold text-zinc-900; }
+.prose-chat h1, .prose-chat h2, .prose-chat h3 { @apply mt-3 mb-1 text-sm font-semibold; }
+.prose-chat table { @apply my-2 block w-full overflow-x-auto text-xs; border-collapse: collapse; }
+.prose-chat th { @apply border-b border-zinc-300 px-2 py-1 text-left font-medium text-zinc-600; }
+.prose-chat td { @apply border-b border-zinc-100 px-2 py-1 tabular-nums; }
+.prose-chat code { @apply rounded bg-zinc-100 px-1 text-[12px]; }
+.prose-chat blockquote { @apply border-l-2 border-zinc-300 pl-2 text-zinc-600; }

@@ -1,0 +1,350 @@
+{
+ "evidence": {
+  "visitors_2025": 2050,
+  "walkins_2025": 125,
+  "goal_2025": 2200,
+  "spend_2025": 274000,
+  "budget_2025": 300000,
+  "blended_cpa_2025": 142.33766233766235,
+  "peer_cpa": 86.52482269503547,
+  "paid_cpa": 295.1456310679612,
+  "peer_showup": 0.8650306748466258,
+  "paid_showup": 0.5919540229885057,
+  "paid_share_spend": 0.5547445255474452,
+  "paid_share_att": 0.2675324675324675,
+  "no_shows": 575,
+  "cancelled": 183,
+  "waitlisted": 88,
+  "identified_not_registered": 700,
+  "showup_emailed": 0.7715654952076677,
+  "showup_not_emailed": 0.7694770544290288,
+  "both_days_share": 0.35365853658536583,
+  "peak_day_unique_share": 0.697560975609756,
+  "peak_hour_checkins": 400,
+  "referral_rate": 0.14285714285714285
+ },
+ "bench": {
+  "Campus Ambassadors": {
+   "spend": 42000,
+   "clicks": 4862,
+   "identified": 600,
+   "reg": 520,
+   "conf": 480,
+   "att": 390,
+   "confirm_rate": 0.9230769230769231,
+   "showup": 0.8125,
+   "reg_to_att": 0.75,
+   "cpa": 107.6923076923077,
+   "cpr": 80.76923076923077
+  },
+  "College Partnerships": {
+   "spend": 31000,
+   "clicks": 6736,
+   "identified": 500,
+   "reg": 450,
+   "conf": 420,
+   "att": 385,
+   "confirm_rate": 0.9333333333333333,
+   "showup": 0.9166666666666666,
+   "reg_to_att": 0.8555555555555555,
+   "cpa": 80.51948051948052,
+   "cpr": 68.88888888888889
+  },
+  "Community Groups": {
+   "spend": 16000,
+   "clicks": 2474,
+   "identified": 250,
+   "reg": 200,
+   "conf": 185,
+   "att": 165,
+   "confirm_rate": 0.925,
+   "showup": 0.8918918918918919,
+   "reg_to_att": 0.825,
+   "cpa": 96.96969696969697,
+   "cpr": 80.0
+  },
+  "Creator Partners": {
+   "spend": 59000,
+   "clicks": 5274,
+   "identified": 490,
+   "reg": 350,
+   "conf": 290,
+   "att": 175,
+   "confirm_rate": 0.8285714285714286,
+   "showup": 0.603448275862069,
+   "reg_to_att": 0.5,
+   "cpa": 337.14285714285717,
+   "cpr": 168.57142857142858
+  },
+  "Organic Search": {
+   "spend": 14000,
+   "clicks": 2404,
+   "identified": 290,
+   "reg": 250,
+   "conf": 225,
+   "att": 195,
+   "confirm_rate": 0.9,
+   "showup": 0.8666666666666667,
+   "reg_to_att": 0.78,
+   "cpa": 71.7948717948718,
+   "cpr": 56.0
+  },
+  "Paid Social": {
+   "spend": 93000,
+   "clicks": 6867,
+   "identified": 960,
+   "reg": 680,
+   "conf": 580,
+   "att": 340,
+   "confirm_rate": 0.8529411764705882,
+   "showup": 0.5862068965517241,
+   "reg_to_att": 0.5,
+   "cpa": 273.52941176470586,
+   "cpr": 136.76470588235293
+  },
+  "Student Referrals": {
+   "spend": 19000,
+   "clicks": 3453,
+   "identified": 410,
+   "reg": 350,
+   "conf": 320,
+   "att": 275,
+   "confirm_rate": 0.9142857142857143,
+   "showup": 0.859375,
+   "reg_to_att": 0.7857142857142857,
+   "cpa": 69.0909090909091,
+   "cpr": 54.285714285714285
+  }
+ },
+ "market": {
+  "colleges_bengaluru_urban": 1148,
+  "karnataka_enrolment": 2990000,
+  "bengaluru_share": 0.37,
+  "serviceable_share": 0.25,
+  "students_bengaluru": 1106300.0,
+  "serviceable_students": 276575.0
+ },
+ "assumptions": {
+  "colleges_2025": 15,
+  "colleges_next": [
+   30,
+   45
+  ],
+  "ambassadors_2025": 40,
+  "ambassadors_next": [
+   60,
+   80
+  ],
+  "squad_uplift": [
+   0.15,
+   0.25
+  ],
+  "cost_per_college": 2066.6666666666665,
+  "cost_per_ambassador": 1050.0,
+  "squad_rewards": [
+   15000,
+   25000
+  ],
+  "referral_rate_next": [
+   0.2,
+   0.25
+  ],
+  "referral_reward_inr": 75,
+  "showup_lift_pts": [
+   0.04,
+   0.07
+  ],
+  "waitlist_release": [
+   0.5,
+   0.7
+  ],
+  "showup_budget": [
+   15000,
+   20000
+  ],
+  "teams": [
+   30,
+   45
+  ],
+  "members_per_team": 5,
+  "supporters_per_member": [
+   1.0,
+   1.5
+  ],
+  "competition_budget": [
+   45000,
+   60000
+  ],
+  "paid_social_budget": [
+   45000,
+   55000
+  ],
+  "creator_budget": [
+   20000,
+   25000
+  ],
+  "retarget_efficiency_gain": [
+   0.2,
+   0.3
+  ],
+  "beta": 0.7,
+  "organic_growth": [
+   0.1,
+   0.2
+  ],
+  "walkin_growth": [
+   0.2,
+   0.4
+  ],
+  "venue_day_capacity": 4000
+ },
+ "base": {
+  "identified": 4839.510328856485,
+  "clicks": 46773.62497015194,
+  "registrations": 4034.448725350914,
+  "confirmed": 3673.4843932296194,
+  "rescue": 195.75620530593085,
+  "walkins": 150.0,
+  "attendees_raw": 3386.847173950479,
+  "overlap_haircut": 133.6847173950479,
+  "attendees": 3253.162456555431,
+  "spend": 356424.04998112505,
+  "cpa": 109.56232734793086,
+  "capacity_unique": 5734.265734265735,
+  "peak_day_load": 2269.2791770118374
+ },
+ "stretch": {
+  "identified": 7230.290401863189,
+  "clicks": 70775.6252967393,
+  "registrations": 6067.379312176198,
+  "confirmed": 5540.782433346022,
+  "rescue": 490.6361758824864,
+  "walkins": 175.0,
+  "attendees_raw": 5302.845721237796,
+  "overlap_haircut": 325.28457212377964,
+  "attendees": 4977.561149114017,
+  "spend": 485308.3990363623,
+  "cpa": 97.49923396174549,
+  "capacity_unique": 5734.265734265735,
+  "peak_day_load": 3472.152411333192
+ },
+ "floor": {
+  "identified": 3912.77980463727,
+  "clicks": 38128.26376990534,
+  "registrations": 3261.2332765070405,
+  "confirmed": 2966.7136502896847,
+  "rescue": 0.0,
+  "walkins": 125.0,
+  "attendees_raw": 2570.9411560739195,
+  "overlap_haircut": 52.094115607391956,
+  "attendees": 2518.8470404665277,
+  "spend": 340843.4943004573,
+  "cpa": 135.31726572699233,
+  "capacity_unique": 5734.265734265735,
+  "peak_day_load": 1757.0493989595777
+ },
+ "base_rows": {
+  "College Partnerships": {
+   "reg": 1035.0,
+   "att": 885.5,
+   "spend": 69500.0
+  },
+  "Campus Ambassadors": {
+   "reg": 896.9999999999999,
+   "att": 672.7499999999999,
+   "spend": 70500.0
+  },
+  "Community Groups": {
+   "reg": 500.0,
+   "att": 412.50000000000006,
+   "spend": 61000
+  },
+  "Paid Social": {
+   "reg": 490.90884194070907,
+   "att": 245.4544209703545,
+   "spend": 45000
+  },
+  "Creator Partners": {
+   "reg": 164.13176251838598,
+   "att": 82.06588125919299,
+   "spend": 20000
+  },
+  "Organic Search": {
+   "reg": 275.0,
+   "att": 214.5,
+   "spend": 16800.0
+  },
+  "Student Referrals": {
+   "reg": 672.4081208918191,
+   "att": 528.3206664150007,
+   "spend": 58624.04998112505
+  }
+ },
+ "stretch_rows": {
+  "College Partnerships": {
+   "reg": 1687.5,
+   "att": 1443.75,
+   "spend": 105500.0
+  },
+  "Campus Ambassadors": {
+   "reg": 1300.0,
+   "att": 975.0,
+   "spend": 96500.0
+  },
+  "Community Groups": {
+   "reg": 762.5,
+   "att": 629.0625,
+   "spend": 76000
+  },
+  "Paid Social": {
+   "reg": 612.0234795738191,
+   "att": 306.0117397869095,
+   "spend": 55000
+  },
+  "Creator Partners": {
+   "reg": 191.87997016713948,
+   "att": 95.93998508356974,
+   "spend": 25000
+  },
+  "Organic Search": {
+   "reg": 300.0,
+   "att": 234.0,
+   "spend": 16800.0
+  },
+  "Student Referrals": {
+   "reg": 1213.4758624352396,
+   "att": 953.4453204848311,
+   "spend": 90508.39903636233
+  }
+ },
+ "contrib_base": {
+  "1 Campus Squads": 704.9250000000001,
+  "2 Referral loop": 227.98859977350062,
+  "3 Show-up rescue": 176.18058477533776,
+  "4 Competitions": 222.75000000000006,
+  "5 Paid reset": -168.73172799340725,
+  "Organic + walk-ins": 40.050000000000004
+ },
+ "contrib_stretch": {
+  "1 Campus Squads": 1479.375,
+  "2 Referral loop": 610.600788436348,
+  "3 Show-up rescue": 441.57255829423775,
+  "4 Competitions": 417.65625,
+  "5 Paid reset": -101.74344761656866,
+  "Organic + walk-ins": 80.10000000000001
+ },
+ "bet_spend_base": {
+  "1 Campus Squads": 67000.0,
+  "2 Referral loop": 39624.04998112505,
+  "3 Show-up rescue": 15000,
+  "4 Competitions": 45000,
+  "5 Paid reset": -87000
+ },
+ "bet_spend_stretch": {
+  "1 Campus Squads": 129000.0,
+  "2 Referral loop": 71508.39903636233,
+  "3 Show-up rescue": 20000,
+  "4 Competitions": 60000,
+  "5 Paid reset": -72000
+ }
+}
