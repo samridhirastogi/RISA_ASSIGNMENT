@@ -9,3 +9,5 @@ export const POST = handler(async (req: Request) => {
   const beta = b.beta ?? parseFloat(snap.settings.diminishing_returns_beta ?? "0.7");
   return ok(simulateReallocation(m, (b.moves ?? []).map((x: any) => ({ from: x.from, to: x.to, amount: Number(x.amount) })), beta));
 });
+
+export const maxDuration = 60;

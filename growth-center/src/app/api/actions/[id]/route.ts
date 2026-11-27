@@ -27,3 +27,5 @@ export const POST = handler(async (req: Request, ctx: { params: Promise<{ id: st
   );
   return ok({ status: "confirmed", result });
 });
+
+export const maxDuration = 60;

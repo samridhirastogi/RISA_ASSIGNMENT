@@ -6,3 +6,5 @@ export const PATCH = handler(async (req: Request, ctx: { params: Promise<{ id: s
   const b = await req.json();
   return ok(await updateCampaign(id, b, b.actor ?? "user"));
 });
+
+export const maxDuration = 60;

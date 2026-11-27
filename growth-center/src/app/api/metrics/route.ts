@@ -14,3 +14,5 @@ export const GET = handler(async (req: Request) => {
     ai_configured: !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY),
   });
 });
+
+export const maxDuration = 60;

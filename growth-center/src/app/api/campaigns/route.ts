@@ -11,3 +11,5 @@ export const POST = handler(async (req: Request) => {
   const b = await req.json();
   return ok(await createCampaign(b, b.actor ?? "user"), 201);
 });
+
+export const maxDuration = 60;

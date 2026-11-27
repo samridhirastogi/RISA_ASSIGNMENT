@@ -25,3 +25,5 @@ export const POST = handler(async (req: Request) => {
     ))[0]);
   return ok(row, 201);
 });
+
+export const maxDuration = 60;

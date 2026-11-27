@@ -6,3 +6,5 @@ export const GET = handler(async (req: Request) => {
   const db = await getDb();
   return ok(await db.query(`select * from activity_log order by id desc limit ${limit}`));
 });
+
+export const maxDuration = 60;

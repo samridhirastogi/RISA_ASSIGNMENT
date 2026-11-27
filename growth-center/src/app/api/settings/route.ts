@@ -26,3 +26,5 @@ export const PATCH = handler(async (req: Request) => {
   });
   return ok({ updated: Object.fromEntries(entries) });
 });
+
+export const maxDuration = 60;

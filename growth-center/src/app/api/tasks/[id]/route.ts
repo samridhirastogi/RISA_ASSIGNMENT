@@ -13,3 +13,5 @@ export const DELETE = handler(async (_req: Request, ctx: Ctx) => {
   const { id } = await ctx.params;
   return ok(await deleteTask(Number(id), "user"));
 });
+
+export const maxDuration = 60;

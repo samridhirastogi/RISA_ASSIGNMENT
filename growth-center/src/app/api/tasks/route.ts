@@ -11,3 +11,5 @@ export const POST = handler(async (req: Request) => {
   const b = await req.json();
   return ok(await createTask(b, b.actor ?? "user", b.source ?? "manual"), 201);
 });
+
+export const maxDuration = 60;
