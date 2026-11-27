@@ -5,7 +5,7 @@
 | Deliverable | Where |
 |---|---|
 | 3-slide strategy (PDF) | [`strategy/Samridhi_Rastogi_RISA_Growth_Strategy.pdf`](strategy/Samridhi_Rastogi_RISA_Growth_Strategy.pdf) (source: `strategy/slides.html`) |
-| Working product: dashboard, campaign/task manager and AI copilot | [`growth-center/`](growth-center/) · live link: _add after deploying (see §8)_ |
+| Working product: dashboard, campaign/task manager and AI copilot | [`growth-center/`](growth-center/) · runs locally in 3 commands (see §8); optional Vercel + Supabase deploy steps included |
 | Quantitative model behind every slide number | [`strategy/model.py`](strategy/model.py) → `strategy/model_output.json` |
 | Tests | `npm run verify` (24 metric checks) and `npm run test:tools` (copilot tools) |
 
