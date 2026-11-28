@@ -281,10 +281,10 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
       checkCampaign(args.campaign_id);
       const c = snap.campaigns.find((x) => x.campaign_id === args.campaign_id)!;
       const changes: any = {};
-      if (args.status) changes.status = args.status;
-      if (args.budget_inr != null) changes.budget_inr = Math.round(args.budget_inr);
-      if (args.owner_name) changes.owner_name = args.owner_name;
-      if (!Object.keys(changes).length) throw new Error("No change specified (status, budget_inr or owner_name).");
+      if (args.status && args.status !== c.status) changes.status = args.status;
+      if (args.budget_inr != null && Math.round(args.budget_inr) !== Number(c.budget_inr)) changes.budget_inr = Math.round(args.budget_inr);
+      if (args.owner_name && args.owner_name !== c.owner_name) changes.owner_name = args.owner_name;
+      if (!Object.keys(changes).length) throw new Error("Nothing would change: the requested values equal the current ones (status, budget_inr, owner_name).");
       const before = Object.fromEntries(Object.keys(changes).map((k) => [k, c[k]]));
       return createProposal(ctx, "update_campaign", { campaign_id: c.campaign_id, campaign_name: c.campaign_name, changes, before }, args.reason);
     }
@@ -293,7 +293,7 @@ export async function runTool(name: string, args: any, ctx: ToolContext): Promis
       const t = (await db.query(`select * from tasks where id=$1`, [args.task_id]))[0];
       if (!t) throw new Error(`Task ${args.task_id} not found.`);
       const changes: any = {};
-      for (const k of ["status", "owner_name", "due_date", "priority"]) if (args[k]) changes[k] = args[k];
+      for (const k of ["status", "owner_name", "due_date", "priority"]) if (args[k] && args[k] !== t[k]) changes[k] = args[k];
       if (!Object.keys(changes).length) throw new Error("No change specified.");
       return createProposal(ctx, "update_task", { task_id: t.id, title: t.title, changes, before: Object.fromEntries(Object.keys(changes).map((k) => [k, t[k]])) }, args.reason);
     }

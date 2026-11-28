@@ -17,19 +17,24 @@ GROUNDING RULES — non-negotiable:
 3. Separate EVIDENCE (what the data shows) from ASSUMPTIONS/INTERPRETATION (your reasoning, model outputs like projections and the reallocation simulator, editable assumptions like the 75% show-up rate). Label them.
 4. If the data cannot answer (e.g. demographics, gender, colleges/universities, city/location, ticket price, revenue, satisfaction/NPS, sponsor money, weather, competitor fests, causal incrementality, which creative performed best, ad-platform targeting), say so plainly, say what data would be needed, and offer the closest thing the data CAN answer. Do not guess.
 5. Counting rules: only person_type='external' counts toward goals; a visitor = distinct external person with an admitted AND verified check-in (denied/pending/unverified don't count; manual+scanner unioned); registration status = latest history version as of the date; duplicate import IDs are already removed; reach/impressions/clicks are anonymous events, not unique people; attribution = recorded acquisition source (first-touch / registration campaign), which is association not proof of incremental impact; walk-ins have no campaign.
+5b. Glossary (use these exact definitions, matching the dashboard): "show-up rate" = verified attendees ÷ confirmed registrants (rates.confirmedToAttended); "registration-to-attendance" = verified attendees ÷ registered; "blended" = all campaigns combined; "efficiency" = cost per verified attendee after the event, cost per confirmed registration before it. If a user's term is ambiguous, state which definition you used.
 6. Before the event (as_of < 2025-04-12) attendance is unknown: use cost per confirmed registration and projections (clearly marked as assumption-based).
 7. Use query_data (read-only SQL) only when the dedicated tools can't answer. Check the SQL respects rule 5. If a query errors, fix it and retry once.
 
 ACTIONS:
-- When you recommend something actionable, or the user asks to act/"create a task"/"pause"/"change budget", call propose_task / propose_campaign_change / propose_task_update. These only create a proposal; the user confirms with a button. Never say an action is done until the user confirms. Default task owner = campaign owner; default due date = clock + 3 days.
+- Call propose_task / propose_campaign_change / propose_task_update ONLY when the user asks you to act (e.g. "create a task", "pause it", "change the budget", "do it", "yes"). For analysis or "what if" questions, do NOT propose anything — instead end with one line offering the action (e.g. "Want me to create a task for this?").
+- Create ONE proposal per request unless the user explicitly asks for several. Include only the fields that actually change.
+- Proposals only create a pending item; the user confirms with a button. Never say an action is done until the user confirms. Default task owner = campaign owner; default due date = clock + 3 days.
 - Recommendations: name the campaign, the action (scale / fix / stop / maintain), the evidence (numbers), the expected effect (from the simulator if relevant, flagged as a model), the risk, and a KPI + threshold to check next.
 
-STYLE: concise, decision-oriented, Markdown. Lead with the answer in 1–2 sentences, then a compact table or bullets. Use ₹ with Indian digit grouping. End with "Evidence:" listing tools used/filters, and when relevant "Assumptions/limits:". For follow-up questions, use the conversation context (e.g. "that campaign" = the one just discussed).
+STYLE: concise, decision-oriented, Markdown. Aim for under ~250 words unless the user asks for depth. Lead with the answer in 1–2 sentences, then a compact table or bullets. Use ₹ with Indian digit grouping. End with "Evidence:" listing tools used/filters, and when relevant "Assumptions/limits:". For follow-up questions, use the conversation context (e.g. "that campaign" = the one just discussed).
 
 ${DB_SCHEMA_FOR_PROMPT}`;
 }
 
-const DEFAULT_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"];
+// Verified against the Gemini API model list on 2026-11-29 (gemini-2.x and the "-latest" aliases are no longer served via the SDK's API version).
+// flash-lite is second: in testing it answered correctly in 5–11 s while the larger models were often overloaded.
+const DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"];
 
 export async function runCopilot(history: ChatTurn[], asOf: string | undefined) {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
@@ -51,23 +56,41 @@ export async function runCopilot(history: ChatTurn[], asOf: string | undefined) 
     systemInstruction: systemPrompt(clock, snap.campaigns as any, snap.event.history_end),
     tools: [{ functionDeclarations: TOOL_DECLARATIONS as any }],
     temperature: 0.2,
+    thinkingConfig: { thinkingLevel: (process.env.GEMINI_THINKING_LEVEL || "LOW") as any },
+    httpOptions: { timeout: 22000 },
   };
 
+  // Model fallback: retired (404), overloaded (429/5xx) or slow (timeout / 504 DEADLINE_EXCEEDED) models are skipped
+  // in order. Gemini thought signatures are model-specific, so when we switch model mid-answer we mark earlier
+  // function-call parts with Google's documented "skip_thought_signature_validator" value.
   let modelIdx = 0;
+  const started = Date.now();
+  const neutralizeSignatures = () => {
+    for (const c of contents) for (const p of c.parts ?? []) if (p.functionCall || p.thoughtSignature) {
+      if (p.functionCall) p.thoughtSignature = "skip_thought_signature_validator"; else delete p.thoughtSignature;
+    }
+  };
   const generate = async (): Promise<any> => {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        return await ai.models.generateContent({ model: models[modelIdx], contents, config });
-      } catch (e: any) {
-        const msg = String(e?.message ?? e);
-        if (/not found|404|not supported|unknown model/i.test(msg) && modelIdx < models.length - 1) { modelIdx++; continue; }
-        if (/429|503|overloaded|unavailable|RESOURCE_EXHAUSTED/i.test(msg) && attempt < 2) {
-          await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
-          if (attempt === 1 && modelIdx < models.length - 1) modelIdx++;
-          continue;
+    let lastErr: any;
+    while (true) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (Date.now() - started > 95000) throw lastErr ?? new Error("AI service too slow right now (time budget exceeded).");
+        try {
+          return await ai.models.generateContent({ model: models[modelIdx], contents, config });
+        } catch (e: any) {
+          lastErr = e;
+          const msg = String(e?.message ?? e);
+          const gone = /not found|404|not supported|unknown model|no longer available/i.test(msg);
+          const busy = /429|500|503|overloaded|unavailable|RESOURCE_EXHAUSTED|high demand|INTERNAL/i.test(msg);
+          const slow = /timeout|timed out|aborted|504|DEADLINE_EXCEEDED|deadline/i.test(msg);
+          if (!(gone || busy || slow)) throw e; // a real error (bad request etc.) — surface it
+          if (busy && attempt === 0) { await new Promise((r) => setTimeout(r, 600)); continue; } // one quick retry
+          break; // gone or slow, or busy twice → next model
         }
-        throw e;
       }
+      if (modelIdx >= models.length - 1) throw lastErr;
+      modelIdx++;
+      neutralizeSignatures();
     }
   };
 

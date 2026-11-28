@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "verify": "tsx scripts/verify.ts",
-    "test:tools": "tsx scripts/test-tools.ts"
+    "test:tools": "tsx scripts/test-tools.ts",
+    "test:chat": "node scripts/chat-test.mjs",
+    "test:workflow": "node scripts/workflow-test.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",

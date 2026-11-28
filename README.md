@@ -7,7 +7,7 @@
 | 3-slide strategy (PDF) | [`strategy/Samridhi_Rastogi_RISA_Growth_Strategy.pdf`](strategy/Samridhi_Rastogi_RISA_Growth_Strategy.pdf) (source: `strategy/slides.html`) |
 | Working product: dashboard, campaign/task manager and AI copilot | [`growth-center/`](growth-center/) · runs locally in 3 commands (see §8); optional Vercel + Supabase deploy steps included |
 | Quantitative model behind every slide number | [`strategy/model.py`](strategy/model.py) → `strategy/model_output.json` |
-| Tests | `npm run verify` (24 metric checks) and `npm run test:tools` (copilot tools) |
+| Tests | `npm run verify` (24 metric checks), `npm run test:tools` (copilot tools), `npm run test:chat` + `npm run test:workflow` (live Gemini answers) |
 
 ---
 
@@ -167,7 +167,14 @@ On first request the app creates its tables and seeds them from `data/seed/*.jso
 - `npm run verify`: 24 assertions on a fresh or reset database, matching figures computed independently with pandas (visitors 2,050, walk-ins 125, confirmed 2,500, spend ₹274,000, exclusions, verdicts, the 10 Mar snapshot with zero leaked attendance, the target version switch, and the simulator's +262).
 - `npm run test:tools`: calls every copilot tool on live data, and checks that the SQL guard blocks `DELETE` and multi-statement queries and that unknown campaign IDs are rejected.
 - Manual: the edit-spend flow (verdict changes), task CRUD, proposal confirm, double-confirm rejected, reset.
-- **Not yet verified: answers from the live LLM.** No Gemini key was available while building, so the model's own answers haven't been tested. After adding a key, run the §6.3 script.
+- **Live copilot tests (Gemini)** — `npm run test:chat` (14 questions in 5 multi-turn scenarios) and `npm run test:workflow` (insight → task → confirm, then a data change). Results on the original data:
+  - Diagnosis: Creator Partners = STOP (₹337/attendee, 2.37× blended, show-up 60.3% vs 77.0%); Paid Social = FIX (CTR 2.1% vs 3.1%).
+  - Calculations checked against pandas: 725 visitors on both days; 53 Paid Social opt-outs in March 2025; 35 College Partnerships no-shows (420 − 385); 10 Mar snapshot 1,374 registrations, projected 2,338, 43.2/day needed.
+  - Follow-ups resolved correctly ("that campaign" → the one just discussed).
+  - Can't-answer: correctly declined college share, gender, creative performance and causal impact, said what data would be needed, and offered the closest answerable view.
+  - Execution: "Create a task for that" → one proposal → confirmed → task appears with the AI badge.
+  - Changed data: after setting a Student Referrals spend row to ₹60,000, the copilot reported ₹289/attendee, FIX, 1.66× blended ₹174 — identical to the dashboard.
+  - Testing fixed real issues: retired model names (gemini-2.x), slow fallback, over-eager proposals, and an ambiguous "show-up rate" definition.
 
 ---
 
@@ -212,5 +219,5 @@ Without `DATABASE_URL`, Vercel falls back to an embedded database in `/tmp`. Tha
 - **Simulator** assumes a concave spend response (β=0.7) calibrated on one edition, so it is directional only.
 - **Pre-event projections** use a linear 14-day run rate and an editable 75% show-up assumption.
 - **No authentication or roles.** Anyone with the link can edit, which is fine for a demo but not for production.
-- **The LLM is non-deterministic.** Tool grounding, temperature 0.2 and an explicit prompt reduce errors but don't eliminate them. Free-tier rate limits may slow responses; the app retries and falls back to other models.
+- **The LLM is non-deterministic.** Tool grounding, temperature 0.2 and an explicit prompt reduce errors but don't eliminate them. Gemini's free tier limits requests per minute: rapid-fire questions can hit a 429, which the app explains with a "wait a minute" message. Overloaded models are skipped automatically (gemini-3.8-flash → 3.1-flash-lite → 3.7/3.6/3.5-flash); typical answers take 4–12 s.
 - The next-edition plan is a forecast built on a single synthetic edition. The first two weeks of tests are designed to replace the assumptions in §3 with real numbers.
